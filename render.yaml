@@ -1,0 +1,43 @@
+services:
+  - type: keyvalue
+    name: smartoai-cache
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: allkeys-lru
+  - type: web
+    name: smartoai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: smartoai-cache
+          property: connectionString
+      - key: GUEST_STORE
+        value: supabase
+      - key: GUEST_SECRET
+        generateValue: true
+      - key: GUEST_DAILY_LIMIT
+        value: "60"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SUPABASE_JWKS_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
