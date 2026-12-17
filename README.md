@@ -136,6 +136,5 @@ The automated suite uses isolated adapters and locally signed test JWTs. It need
 - **Provider unavailable** means its catalog could not be checked or contains no approved ID. Verify credentials, permissions, model settings and free quota. Select **Refresh catalogs**.
 - **Budget exhausted** means the run hit a set limit. Reduce team size or raise the limits before retrying.
 
-DM Sans, Source Serif 4 and Lucide are served locally. Their notices are in [static/licenses.txt](static/licenses.txt). The redesign used [Unslop by Damir Sokolovsky](https://github.com/heydamir/unslop), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original worktable illustration was generated for SmartoAI.
 
 
